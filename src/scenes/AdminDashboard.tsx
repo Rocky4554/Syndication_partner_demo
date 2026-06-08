@@ -1,5 +1,6 @@
 import React from "react";
-import { AbsoluteFill, interpolate, spring, useCurrentFrame, useVideoConfig } from "remotion";
+import { AbsoluteFill, Easing, interpolate, spring, useCurrentFrame, useVideoConfig } from "remotion";
+import { DM_SANS } from "../fonts";
 import { Annotation } from "../components/Annotation";
 import { SceneWrapper } from "../components/SceneWrapper";
 import { TelegramNotification } from "../components/TelegramNotification";
@@ -19,7 +20,7 @@ export const AdminDashboard: React.FC<Props> = ({ mode, domain, price, commissio
   const rows = isMor
     ? [
         ["Domain",             domain],
-        ["Partner",            "DomainBazaar"],
+        ["Partner",            "PartnerApp"],
         ["Type",               "Partner-Collected (MoR)"],
         ["Amount",             `$${price.toLocaleString()}`],
         ["Status",             "✅  EXTERNALLY PAID"],
@@ -28,7 +29,7 @@ export const AdminDashboard: React.FC<Props> = ({ mode, domain, price, commissio
       ]
     : [
         ["Domain",             domain],
-        ["Partner",            "DomainBazaar"],
+        ["Partner",            "PartnerApp"],
         ["Type",               "name.ai-Collected (Non-MoR)"],
         ["Amount",             `$${price.toLocaleString()}`],
         ["Status",             "✅  PAID"],
@@ -38,7 +39,7 @@ export const AdminDashboard: React.FC<Props> = ({ mode, domain, price, commissio
 
   const subtitle = isMor
     ? "name.ai receives the sale notification, freezes the fee snapshot, and sends an instant Telegram alert to admin"
-    : "name.ai records the sale, accrues DomainBazaar's 20% commission, and notifies admin via Telegram";
+    : "name.ai records the sale, accrues PartnerApp's 20% commission, and notifies admin via Telegram";
 
   return (
     <SceneWrapper subtitle={subtitle}>
@@ -47,7 +48,7 @@ export const AdminDashboard: React.FC<Props> = ({ mode, domain, price, commissio
       <div style={{ flex: 1, display: "flex", alignItems: "center", justifyContent: "center", borderRight: "1px solid #1e293b", opacity: 0.35, padding: 40 }}>
         <div style={{ color: "#f1f5f9", textAlign: "center" }}>
           <div style={{ fontSize: 64, marginBottom: 14 }}>✓</div>
-          <div style={{ fontSize: 28, fontWeight: 800, fontFamily: "DM Sans, sans-serif" }}>Payment successful 🎉</div>
+          <div style={{ fontSize: 28, fontWeight: 800, fontFamily: DM_SANS }}>Payment successful 🎉</div>
           <div style={{ fontSize: 18, color: "#94a3b8", marginTop: 8 }}>{domain}</div>
         </div>
       </div>
@@ -57,7 +58,7 @@ export const AdminDashboard: React.FC<Props> = ({ mode, domain, price, commissio
         <div style={{ display: "flex", alignItems: "center", gap: 14, marginBottom: 26 }}>
           <div style={{ width: 44, height: 44, borderRadius: "50%", background: TEAL, display: "flex", alignItems: "center", justifyContent: "center", fontSize: 22 }}>⚡</div>
           <div>
-            <div style={{ color: "#f1f5f9", fontSize: 22, fontWeight: 800, fontFamily: "DM Sans, sans-serif" }}>name.ai Admin</div>
+            <div style={{ color: "#f1f5f9", fontSize: 22, fontWeight: 800, fontFamily: DM_SANS }}>name.ai Admin</div>
             <div style={{ color: "#64748b", fontSize: 13 }}>Sales · Orders</div>
           </div>
           <div style={{ marginLeft: "auto", background: "#dcfce7", color: "#15803d", borderRadius: 20, padding: "5px 14px", fontSize: 13, fontWeight: 700, display: "flex", alignItems: "center", gap: 6 }}>
@@ -84,8 +85,8 @@ export const AdminDashboard: React.FC<Props> = ({ mode, domain, price, commissio
 
       <TelegramNotification
         message={isMor
-          ? `New partner sale: ${domain} ($${price.toLocaleString()}) via DomainBazaar`
-          : `New sale: ${domain} ($${price.toLocaleString()}) — DomainBazaar · Commission $${commission.toLocaleString()} accrued`}
+          ? `New partner sale: ${domain} ($${price.toLocaleString()}) via PartnerApp`
+          : `New sale: ${domain} ($${price.toLocaleString()}) — PartnerApp · Commission $${commission.toLocaleString()} accrued`}
         delay={25}
       />
       <Annotation text="name.ai records the sale, freezes fees, and notifies admin instantly via Telegram" delay={15} position="bottom-center" />

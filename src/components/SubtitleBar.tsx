@@ -1,51 +1,50 @@
 import React from "react";
-import { interpolate, useCurrentFrame } from "remotion";
+import { Easing, interpolate, useCurrentFrame } from "remotion";
+import { DM_SANS } from "../fonts";
 
 type Props = { text: string };
 
 export const SubtitleBar: React.FC<Props> = ({ text }) => {
   const frame = useCurrentFrame();
 
-  // Fade in over 12 frames, hold, fade out last 10 frames
   const op = interpolate(frame, [0, 12], [0, 1], {
     extrapolateLeft: "clamp",
     extrapolateRight: "clamp",
+    easing: Easing.out(Easing.quad),
   });
 
   return (
     <div
       style={{
         position: "absolute",
-        bottom: 0,
+        bottom: 52,
         left: 0,
         right: 0,
-        padding: "18px 60px 20px",
-        background: "linear-gradient(to top, rgba(0,0,0,0.92) 0%, rgba(0,0,0,0.7) 60%, transparent 100%)",
         display: "flex",
         justifyContent: "center",
-        alignItems: "flex-end",
+        alignItems: "center",
         opacity: op,
         zIndex: 500,
+        pointerEvents: "none",
       }}
     >
-      {/* Pill */}
       <div
         style={{
-          background: "rgba(15,23,42,0.85)",
-          border: "1px solid rgba(13,148,136,0.4)",
-          borderRadius: 40,
-          padding: "10px 28px",
+          background: "rgba(29, 78, 216, 0.93)",
+          borderRadius: 44,
+          padding: "12px 36px",
           maxWidth: 1100,
           textAlign: "center",
+          boxShadow: "0 4px 24px rgba(0,0,0,0.4)",
         }}
       >
         <p
           style={{
             margin: 0,
-            color: "#f1f5f9",
-            fontSize: 20,
-            fontFamily: "DM Sans, sans-serif",
-            fontWeight: 500,
+            color: "#ffffff",
+            fontSize: 21,
+            fontFamily: DM_SANS,
+            fontWeight: 600,
             lineHeight: 1.45,
             letterSpacing: "0.01em",
           }}

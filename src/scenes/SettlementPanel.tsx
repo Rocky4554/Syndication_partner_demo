@@ -1,5 +1,6 @@
 import React from "react";
-import { AbsoluteFill, interpolate, spring, useCurrentFrame, useVideoConfig } from "remotion";
+import { AbsoluteFill, Easing, interpolate, spring, useCurrentFrame, useVideoConfig } from "remotion";
+import { DM_SANS } from "../fonts";
 import { Annotation } from "../components/Annotation";
 import { SceneWrapper } from "../components/SceneWrapper";
 import { StatusBadge } from "../components/StatusBadge";
@@ -40,7 +41,7 @@ export const SettlementPanel: React.FC<Props> = ({ mode, domain, price, commissi
 
   const subtitle = isMor
     ? "MoR partner keeps their commission ($399) and remits the balance ($2,100) to name.ai on the next 1st or 15th — 45-day maturity"
-    : "name.ai pays DomainBazaar their 20% commission on the next 1st or 15th — 45 days after the purchase date";
+    : "name.ai pays PartnerApp their 20% commission on the next 1st or 15th — 45 days after the purchase date";
 
   return (
     <SceneWrapper subtitle={subtitle}>
@@ -49,10 +50,10 @@ export const SettlementPanel: React.FC<Props> = ({ mode, domain, price, commissi
         {/* Header */}
         <div style={{ background: isMor ? "#312e81" : "#134e4a", padding: "22px 32px", display: "flex", alignItems: "center", justifyContent: "space-between" }}>
           <div>
-            <div style={{ color: "#fff", fontSize: 22, fontWeight: 800, fontFamily: "DM Sans, sans-serif" }}>
+            <div style={{ color: "#fff", fontSize: 22, fontWeight: 800, fontFamily: DM_SANS }}>
               {isMor ? "Settlement" : "Commissions & Payout"}
             </div>
-            <div style={{ color: isMor ? "#a5b4fc" : "#99f6e4", fontSize: 14, marginTop: 3 }}>DomainBazaar Partner</div>
+            <div style={{ color: isMor ? "#a5b4fc" : "#99f6e4", fontSize: 14, marginTop: 3 }}>PartnerApp Partner</div>
           </div>
           <StatusBadge status="pending" />
         </div>

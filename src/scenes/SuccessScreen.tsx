@@ -1,5 +1,6 @@
 import React from "react";
-import { AbsoluteFill, interpolate, spring, useCurrentFrame, useVideoConfig } from "remotion";
+import { AbsoluteFill, Easing, interpolate, spring, useCurrentFrame, useVideoConfig } from "remotion";
+import { DM_SANS } from "../fonts";
 import { BrowserFrame } from "../components/BrowserFrame";
 import { SceneWrapper } from "../components/SceneWrapper";
 import { TEAL, VIOLET } from "../data";
@@ -11,14 +12,15 @@ export const SuccessScreen: React.FC<Props> = ({ domain, orderId, branding }) =>
   const { fps } = useVideoConfig();
   const isPartner = branding === "partner";
   const accentColor = isPartner ? VIOLET : TEAL;
-  const url = isPartner ? "domainbazaar.com/success" : "name.ai/success";
+  const url = isPartner ? "partner-app.com/success" : "name.ai/success";
 
-  const checkScale = spring({ frame: frame - 5, fps, config: { damping: 12, stiffness: 180 } });
-  const textOp = interpolate(spring({ frame: frame - 18, fps, config: { damping: 200 } }), [0, 1], [0, 1]);
-  const textY  = interpolate(spring({ frame: frame - 18, fps, config: { damping: 200 } }), [0, 1], [16, 0]);
+  const checkScale = spring({ frame: frame - 5, fps, config: { damping: 8, stiffness: 220 } });
+  const textEnter = spring({ frame: frame - 18, fps, config: { damping: 20, stiffness: 160 } });
+  const textOp = interpolate(textEnter, [0, 1], [0, 1], { easing: Easing.out(Easing.quad) });
+  const textY  = interpolate(textEnter, [0, 1], [16, 0], { easing: Easing.bezier(0.22, 1, 0.36, 1) });
 
   const subtitle = isPartner
-    ? "Payment confirmed! DomainBazaar notifies name.ai via signed API — transfer process starts immediately"
+    ? "Payment confirmed! PartnerApp notifies name.ai via signed API — transfer process starts immediately"
     : "Purchase confirmed on name.ai — partner attribution is automatically recorded, commission is accrued";
 
   return (
@@ -34,8 +36,8 @@ export const SuccessScreen: React.FC<Props> = ({ domain, orderId, branding }) =>
               </svg>
             </div>
 
-            <div style={{ opacity: textOp, transform: `translateY(${textY}px)` }}>
-              <h2 style={{ fontSize: 32, fontWeight: 800, color: "#0f172a", margin: "0 0 12px", fontFamily: "DM Sans, sans-serif" }}>
+            <div style={{ opacity: textOp, transform: `translateY(${textY}px)` }} >
+              <h2 style={{ fontSize: 32, fontWeight: 800, color: "#0f172a", margin: "0 0 12px", fontFamily: DM_SANS }}>
                 Payment successful 🎉
               </h2>
               <p style={{ fontSize: 18, color: "#475569", margin: "0 0 8px" }}>

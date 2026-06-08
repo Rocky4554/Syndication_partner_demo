@@ -1,6 +1,6 @@
 import React from "react";
-import { AbsoluteFill, interpolate, spring, useCurrentFrame, useVideoConfig } from "remotion";
-import { Annotation } from "../components/Annotation";
+import { AbsoluteFill, Easing, interpolate, spring, useCurrentFrame, useVideoConfig } from "remotion";
+import { DM_SANS } from "../fonts";
 import { BrowserFrame } from "../components/BrowserFrame";
 import { SceneWrapper } from "../components/SceneWrapper";
 import { TypewriterText } from "../components/TypewriterText";
@@ -15,9 +15,9 @@ export const PartnerStorefront: React.FC<Props> = ({ mode, searchQuery }) => {
   const frame = useCurrentFrame();
   const { fps } = useVideoConfig();
 
-  const frameEnter = spring({ frame, fps, config: { damping: 200 }, durationInFrames: 20 });
-  const frameY = interpolate(frameEnter, [0, 1], [60, 0]);
-  const frameOp = interpolate(frameEnter, [0, 1], [0, 1]);
+  const frameEnter = spring({ frame, fps, config: { damping: 24, stiffness: 180 }, durationInFrames: 22 });
+  const frameY  = interpolate(frameEnter, [0, 1], [60, 0], { easing: Easing.bezier(0.22, 1, 0.36, 1) });
+  const frameOp = interpolate(frameEnter, [0, 1], [0, 1], { easing: Easing.out(Easing.quad) });
 
   const isMor = mode === "mor";
   const accentColor = isMor ? VIOLET : "#f59e0b";
@@ -25,28 +25,37 @@ export const PartnerStorefront: React.FC<Props> = ({ mode, searchQuery }) => {
   const badgeColor = isMor ? "#15803d" : "#92400e";
   const badgeLabel = isMor ? "MoR partner" : "non-MoR partner";
 
-  // Cursor: idle → move to search box → type → move to Search button → click
+  // Cursor position math (1920×1080 video):
+  // Outer padding: 30px. BrowserFrame chrome bar (padding 10+27+10 = 47px).
+  // Header (padding 18+31+18 = 67px). Hero padding-top 50px.
+  // h1 (42 × 1.2lh = 50px + margin 10 = 60px). p (18 × 1.4lh = 25px + margin 36 = 61px).
+  // Search box top y = 30+47+67+50+60+61 = 315. Box height 60px → center y = 345.
+  // Search box: maxWidth 700 centered in 1860px → left x=610, right x=1310.
+  // Search button (~145px wide): center x = (1165+1310)/2 ≈ 1238.
+  const typingStart = 22;
+  const typingEnd   = typingStart + Math.ceil(searchQuery.length / 0.8);
   const cursor = [
-    { frame: 0,  x: 800, y: 300 },
-    { frame: 15, x: 660, y: 448 },
-    { frame: 25, x: 660, y: 448 },
-    { frame: 90, x: 1060, y: 448, click: true },
+    { frame: 0,              x: 960,  y: 200 },
+    { frame: 14,             x: 730,  y: 345 },  // move to input
+    { frame: 18,             x: 730,  y: 345, click: true },  // click to focus
+    { frame: typingEnd + 8,  x: 1238, y: 345 },  // move to Search button
+    { frame: typingEnd + 14, x: 1238, y: 345, click: true },
   ];
 
   const subtitle = isMor
-    ? "The buyer visits DomainBazaar — a white-labeled domain store secretly powered by name.ai search"
-    : "Non-MoR partner: buyer searches on DomainBazaar but pays on name.ai — partner earns a commission";
+    ? "The buyer visits the partner storefront — a white-labeled store powered by name.ai search"
+    : "Non-MoR partner: buyer searches on partner storefront, pays on name.ai — partner earns commission";
 
   return (
     <SceneWrapper subtitle={subtitle} cursor={cursor}>
     <AbsoluteFill style={{ padding: 30 }}>
       <div style={{ width: "100%", height: "100%", opacity: frameOp, transform: `translateY(${frameY}px)` }}>
-        <BrowserFrame url={`domainbazaar.com/${mode}`}>
+        <BrowserFrame url={`partner-app.com/${mode}`}>
           {/* Header */}
           <div style={{ borderBottom: "1px solid #e2e8f0", background: "rgba(255,255,255,0.95)", padding: "18px 36px", display: "flex", alignItems: "center", justifyContent: "space-between" }}>
             <div style={{ display: "flex", alignItems: "center", gap: 12 }}>
-              <span style={{ fontSize: 26, fontWeight: 800, color: "#0f172a", fontFamily: "DM Sans, sans-serif" }}>
-                Domain<span style={{ color: accentColor }}>Bazaar</span>
+              <span style={{ fontSize: 26, fontWeight: 800, color: "#0f172a", fontFamily: DM_SANS }}>
+                Partner<span style={{ color: accentColor }}>App</span>
               </span>
               <span style={{ background: badgeBg, color: badgeColor, fontSize: 12, fontWeight: 700, borderRadius: 20, padding: "4px 12px", textTransform: "uppercase", letterSpacing: "0.06em" }}>
                 {badgeLabel}
@@ -61,19 +70,21 @@ export const PartnerStorefront: React.FC<Props> = ({ mode, searchQuery }) => {
 
           {/* Hero */}
           <div style={{ padding: "50px 80px 30px", textAlign: "center" }}>
-            <h1 style={{ fontSize: 42, fontWeight: 800, color: "#0f172a", fontFamily: "DM Sans, sans-serif", margin: 0, marginBottom: 10 }}>
-              {isMor ? "DomainBazaar (Merchant of Record)" : "Find your perfect domain"}
+            <h1 style={{ fontSize: 42, fontWeight: 800, color: "#0f172a", fontFamily: DM_SANS, margin: 0, marginBottom: 10 }}>
+              {isMor ? "Partner App (Merchant of Record)" : "Find your perfect domain"}
             </h1>
             <p style={{ fontSize: 18, color: "#64748b", margin: 0, marginBottom: 36 }}>
-              {isMor ? "Buy Now charges you on our Stripe; or Pay with name.ai." : "Search premium domains — powered by name.ai search."}
+              {isMor
+                ? "We don't collect payment — buyers Pay with name.ai and we earn our cut at settlement."
+                : "Search premium domains — powered by name.ai search."}
             </p>
 
             {/* Search box */}
             <div style={{ maxWidth: 700, margin: "0 auto", display: "flex", borderRadius: 18, overflow: "hidden", boxShadow: "0 4px 24px rgba(124,58,237,0.18)", border: "2px solid #c4b5fd" }}>
               <div style={{ flex: 1, padding: "18px 24px", fontSize: 20, color: "#0f172a", background: "#fff", display: "flex", alignItems: "center" }}>
-                <TypewriterText text={searchQuery} startFrame={30} charsPerFrame={1.2} style={{ color: "#0f172a" }} />
-                {frame >= 30 && frame < 30 + searchQuery.length / 1.2 + 10 && (
-                  <span style={{ display: "inline-block", width: 2, height: 22, background: accentColor, marginLeft: 3, opacity: Math.floor(frame / 8) % 2 === 0 ? 1 : 0 }} />
+                <TypewriterText text={searchQuery} startFrame={typingStart} charsPerFrame={0.8} style={{ color: "#0f172a" }} />
+                {frame >= typingStart && frame < typingEnd + 6 && (
+                  <span style={{ display: "inline-block", width: 2, height: 22, background: accentColor, marginLeft: 3, opacity: Math.floor(frame / 7) % 2 === 0 ? 1 : 0 }} />
                 )}
               </div>
               <div style={{ background: VIOLET, color: "#fff", padding: "18px 40px", fontSize: 18, fontWeight: 700, display: "flex", alignItems: "center" }}>
@@ -83,11 +94,6 @@ export const PartnerStorefront: React.FC<Props> = ({ mode, searchQuery }) => {
           </div>
         </BrowserFrame>
       </div>
-
-      <Annotation
-        text={isMor ? "User searches on DomainBazaar — name.ai is never visible" : "Non-MoR: no prices shown here — buyer redirected to name.ai to pay"}
-        delay={40}
-      />
     </AbsoluteFill>
     </SceneWrapper>
   );

@@ -1,5 +1,6 @@
 import React from "react";
 import { AbsoluteFill, interpolate, spring, useCurrentFrame, useVideoConfig } from "remotion";
+import { DM_SANS } from "../fonts";
 import { SceneWrapper } from "../components/SceneWrapper";
 import { TEAL, TRANSFER_MILESTONES } from "../data";
 
@@ -14,7 +15,7 @@ export const TransferTimeline: React.FC = () => {
   return (
     <SceneWrapper subtitle="Domain transfer begins within 24 hours of confirmed payment and completes within 24–48 business hours — guaranteed">
     <AbsoluteFill style={{ background: `linear-gradient(135deg, rgba(15,23,42,0.85) 0%, rgba(30,41,59,0.85) 100%)`, display: "flex", flexDirection: "column", alignItems: "center", justifyContent: "center", padding: 80 }}>
-      <div style={{ color: "#f1f5f9", fontSize: 36, fontWeight: 800, fontFamily: "DM Sans, sans-serif", marginBottom: 10, opacity: interpolate(frame, [0, 12], [0, 1], { extrapolateRight: "clamp" }) }}>
+      <div style={{ color: "#f1f5f9", fontSize: 36, fontWeight: 800, fontFamily: DM_SANS, marginBottom: 10, opacity: interpolate(frame, [0, 12], [0, 1], { extrapolateRight: "clamp" }) }}>
         Domain Transfer Process
       </div>
       <div style={{ color: "#64748b", fontSize: 18, marginBottom: 72, opacity: interpolate(frame, [5, 18], [0, 1], { extrapolateRight: "clamp" }) }}>
@@ -40,7 +41,7 @@ export const TransferTimeline: React.FC = () => {
                 <div style={{ background: lit ? TEAL : "#334155", color: lit ? "#fff" : "#94a3b8", borderRadius: 20, padding: "5px 16px", fontSize: 15, fontWeight: 700 }}>
                   {m.time}
                 </div>
-                <div style={{ color: lit ? "#f1f5f9" : "#64748b", fontSize: 17, fontWeight: 700, textAlign: "center", fontFamily: "DM Sans, sans-serif" }}>
+                <div style={{ color: lit ? "#f1f5f9" : "#64748b", fontSize: 17, fontWeight: 700, textAlign: "center", fontFamily: DM_SANS }}>
                   {m.label}
                 </div>
                 <div style={{ color: "#475569", fontSize: 14, textAlign: "center", lineHeight: 1.5, whiteSpace: "pre-line" }}>

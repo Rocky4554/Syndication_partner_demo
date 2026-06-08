@@ -6,7 +6,7 @@ type Props = {
   scale?: number;
 };
 
-export const BrowserFrame: React.FC<Props> = ({ url = "domainbazaar.com", children, scale = 1 }) => {
+export const BrowserFrame: React.FC<Props> = ({ url = "partner-app.com", children, scale = 1 }) => {
   return (
     <div
       style={{

@@ -1,6 +1,7 @@
 import React from "react";
-import { interpolate, spring, useCurrentFrame, useVideoConfig } from "remotion";
-import { VIOLET } from "../data";
+import { Easing, interpolate, spring, useCurrentFrame, useVideoConfig } from "remotion";
+import { DM_SANS } from "../fonts";
+import { TEAL, VIOLET } from "../data";
 
 type Props = {
   domain: string;
@@ -22,81 +23,162 @@ export const DomainCard: React.FC<Props> = ({
   const frame = useCurrentFrame();
   const { fps } = useVideoConfig();
 
-  const delay = index * 8;
+  const delay = index * 10;
+
+  // Entrance animation
   const entrance = spring({
     frame: frame - delay,
     fps,
-    config: { damping: 20, stiffness: 200 },
+    config: { damping: 18, stiffness: 180 },
   });
 
-  const opacity = interpolate(entrance, [0, 1], [0, 1]);
-  const y = interpolate(entrance, [0, 1], [20, 0]);
-  const scale = highlight ? interpolate(spring({ frame, fps, config: { damping: 200 } }), [0, 1], [1, 1.08]) : 1;
+  const opacity = interpolate(entrance, [0, 1], [0, 1], {
+    extrapolateLeft: "clamp",
+    extrapolateRight: "clamp",
+    easing: Easing.out(Easing.quad),
+  });
+  const translateY = interpolate(entrance, [0, 1], [28, 0], {
+    extrapolateLeft: "clamp",
+    extrapolateRight: "clamp",
+    easing: Easing.bezier(0.22, 1, 0.36, 1),
+  });
 
+  // Highlight scale spring — spring from 1.0 to 1.04 when highlighted
+  const highlightSpring = spring({
+    frame: frame - delay,
+    fps,
+    config: { damping: 18, stiffness: 180 },
+  });
+  const scale = highlight
+    ? interpolate(highlightSpring, [0, 1], [1.0, 1.04], {
+        extrapolateLeft: "clamp",
+        extrapolateRight: "clamp",
+      })
+    : 1;
+
+  // Parse domain into name + TLD
   const parts = domain.split(".");
   const name = parts.slice(0, -1).join(".");
-  const tld = parts[parts.length - 1];
+  const tld = "." + parts[parts.length - 1];
   const isMor = mode === "mor";
 
   return (
     <div
       style={{
         opacity,
-        transform: `translateY(${y}px) scale(${scale})`,
-        background: "#fff",
+        transform: `translateY(${translateY}px) scale(${scale})`,
+        background: "#ffffff",
         borderRadius: 16,
-        border: highlight ? `2px solid ${VIOLET}` : "1px solid #e2e8f0",
+        border: highlight
+          ? `2.5px solid ${VIOLET}`
+          : "1.5px solid #e2e8f0",
         boxShadow: highlight
-          ? `0 0 0 4px ${VIOLET}33, 0 8px 24px rgba(0,0,0,0.1)`
-          : "0 2px 8px rgba(0,0,0,0.06)",
-        padding: "20px 20px 16px",
+          ? `0 0 0 4px ${VIOLET}22, 0 8px 28px rgba(0,0,0,0.10)`
+          : "0 4px 16px rgba(0,0,0,0.07)",
+        padding: "22px 20px 18px",
         display: "flex",
         flexDirection: "column",
         gap: 12,
+        fontFamily: DM_SANS,
       }}
     >
-      <div style={{ fontSize: 20, fontWeight: 700, color: "#0f172a" }}>
-        {name}
-        <span style={{ color: VIOLET }}>.{tld}</span>
+      {/* Domain name */}
+      <div
+        style={{
+          fontSize: 22,
+          fontWeight: 800,
+          color: "#0f172a",
+          letterSpacing: "-0.02em",
+          lineHeight: 1.2,
+        }}
+      >
+        <span>{name}</span>
+        <span style={{ color: isMor && highlight ? VIOLET : TEAL }}>{tld}</span>
       </div>
 
+      {/* Price / non-MoR info */}
       {isMor ? (
-        <div style={{ fontSize: 22, fontWeight: 800, color: "#0f172a" }}>
+        <div style={{ display: "flex", alignItems: "baseline", gap: 4 }}>
           {makeOffer ? (
-            <span style={{ fontSize: 15, color: "#d97706" }}>Make offer</span>
+            <span
+              style={{
+                fontSize: 16,
+                fontWeight: 700,
+                color: "#d97706",
+              }}
+            >
+              Make an offer
+            </span>
           ) : (
-            `$${price?.toLocaleString()}`
+            <>
+              <span
+                style={{
+                  fontSize: 15,
+                  fontWeight: 700,
+                  color: "#64748b",
+                  alignSelf: "flex-start",
+                  marginTop: 4,
+                }}
+              >
+                $
+              </span>
+              <span
+                style={{
+                  fontSize: 28,
+                  fontWeight: 800,
+                  color: "#0f172a",
+                  letterSpacing: "-0.02em",
+                  lineHeight: 1,
+                }}
+              >
+                {price?.toLocaleString()}
+              </span>
+            </>
           )}
         </div>
       ) : (
-        <div style={{ fontSize: 13, color: "#94a3b8" }}>Price &amp; checkout on name.ai</div>
+        <div
+          style={{
+            fontSize: 13,
+            color: "#94a3b8",
+            fontWeight: 500,
+          }}
+        >
+          Price &amp; checkout on name.ai
+        </div>
       )}
 
-      <div style={{ display: "flex", flexDirection: "column", gap: 8 }}>
+      {/* Buttons */}
+      <div style={{ display: "flex", flexDirection: "column", gap: 8, marginTop: 4 }}>
+        {/* MoR Buy Now button (shown when not makeOffer) */}
         {isMor && !makeOffer && (
           <div
             style={{
               background: VIOLET,
-              color: "#fff",
-              borderRadius: 10,
-              padding: "9px 0",
+              color: "#ffffff",
+              borderRadius: 12,
+              padding: "12px 0",
               textAlign: "center",
-              fontSize: 13,
+              fontSize: 14,
               fontWeight: 700,
+              letterSpacing: "0.01em",
             }}
           >
             Buy Now
           </div>
         )}
+
+        {/* "Pay with name.ai" — outline VIOLET for both modes */}
         <div
           style={{
-            border: `1.5px solid ${VIOLET}`,
+            border: `2px solid ${VIOLET}`,
             color: VIOLET,
-            borderRadius: 10,
-            padding: "9px 0",
+            borderRadius: 12,
+            padding: "11px 0",
             textAlign: "center",
-            fontSize: 13,
+            fontSize: 14,
             fontWeight: 700,
+            background: "transparent",
           }}
         >
           Pay with name.ai

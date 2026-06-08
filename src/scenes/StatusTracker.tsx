@@ -1,5 +1,6 @@
 import React from "react";
-import { AbsoluteFill, interpolate, spring, useCurrentFrame, useVideoConfig } from "remotion";
+import { AbsoluteFill, Easing, interpolate, spring, useCurrentFrame, useVideoConfig } from "remotion";
+import { DM_SANS } from "../fonts";
 import { SceneWrapper } from "../components/SceneWrapper";
 import { StatusBadge } from "../components/StatusBadge";
 import { TEAL, VIOLET } from "../data";
@@ -29,7 +30,7 @@ export const StatusTracker: React.FC = () => {
     <SceneWrapper subtitle="Partners monitor every order's payment, transfer, and settlement status in real time via the REST API">
     <AbsoluteFill style={{ background: `linear-gradient(135deg, rgba(15,23,42,0.85) 0%, rgba(30,41,59,0.85) 100%)`, padding: 60, display: "flex", flexDirection: "column", justifyContent: "center", gap: 32 }}>
       <div style={{ opacity: headerOp, transform: `translateY(${headerY}px)`, textAlign: "center" }}>
-        <div style={{ color: "#f1f5f9", fontSize: 36, fontWeight: 800, fontFamily: "DM Sans, sans-serif", marginBottom: 8 }}>Order Status Tracking</div>
+        <div style={{ color: "#f1f5f9", fontSize: 36, fontWeight: 800, fontFamily: DM_SANS, marginBottom: 8 }}>Order Status Tracking</div>
         <div style={{ color: "#64748b", fontSize: 18 }}>Partners monitor every order in real time via API</div>
       </div>
 
@@ -44,7 +45,7 @@ export const StatusTracker: React.FC = () => {
           const rowOp = interpolate(frame - 15 - i * 12, [0, 12], [0, 1], { extrapolateLeft: "clamp", extrapolateRight: "clamp" });
           return (
             <div key={order.domain} style={{ display: "grid", gridTemplateColumns: "2fr 1fr 1fr 1fr", padding: "18px 28px", borderTop: "1px solid #334155", alignItems: "center", opacity: rowOp, gap: 8 }}>
-              <div style={{ color: "#f1f5f9", fontSize: 18, fontWeight: 700, fontFamily: "DM Sans, sans-serif" }}>
+              <div style={{ color: "#f1f5f9", fontSize: 18, fontWeight: 700, fontFamily: DM_SANS }}>
                 <span>{order.domain.split(".")[0]}</span>
                 <span style={{ color: i === 0 ? VIOLET : TEAL }}>.{order.domain.split(".").slice(1).join(".")}</span>
               </div>

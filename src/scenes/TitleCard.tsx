@@ -1,5 +1,6 @@
 import React from "react";
-import { AbsoluteFill, interpolate, spring, useCurrentFrame, useVideoConfig } from "remotion";
+import { AbsoluteFill, Easing, interpolate, spring, useCurrentFrame, useVideoConfig } from "remotion";
+import { DM_SANS } from "../fonts";
 import { SceneWrapper } from "../components/SceneWrapper";
 import { TEAL, VIOLET } from "../data";
 
@@ -9,12 +10,12 @@ export const TitleCard: React.FC<Props> = ({ mode }) => {
   const frame = useCurrentFrame();
   const { fps } = useVideoConfig();
 
-  const titleEnter = spring({ frame, fps, config: { damping: 200 }, durationInFrames: 20 });
-  const subEnter   = spring({ frame: frame - 10, fps, config: { damping: 200 }, durationInFrames: 20 });
-  const badgeEnter = spring({ frame: frame - 18, fps, config: { damping: 20, stiffness: 200 } });
+  const titleEnter = spring({ frame, fps, config: { damping: 20, stiffness: 160 }, durationInFrames: 20 });
+  const subEnter   = spring({ frame: frame - 10, fps, config: { damping: 20, stiffness: 160 }, durationInFrames: 20 });
+  const badgeEnter = spring({ frame: frame - 18, fps, config: { damping: 14, stiffness: 200 } });
 
-  const titleY   = interpolate(titleEnter,   [0, 1], [30, 0]);
-  const subY     = interpolate(subEnter,     [0, 1], [20, 0]);
+  const titleY   = interpolate(titleEnter, [0, 1], [30, 0], { easing: Easing.bezier(0.22, 1, 0.36, 1) });
+  const subY     = interpolate(subEnter,   [0, 1], [20, 0], { easing: Easing.bezier(0.22, 1, 0.36, 1) });
   const badgeS   = interpolate(badgeEnter,   [0, 1], [0.6, 1]);
 
   const isMor = mode === "mor";
@@ -46,12 +47,12 @@ export const TitleCard: React.FC<Props> = ({ mode }) => {
           marginBottom: 8,
         }}
       >
-        <span style={{ color: TEAL, fontSize: 38, fontWeight: 800, fontFamily: "DM Sans, sans-serif" }}>
+        <span style={{ color: TEAL, fontSize: 38, fontWeight: 800, fontFamily: DM_SANS }}>
           name.ai
         </span>
         <span style={{ color: "#475569", fontSize: 30 }}>×</span>
-        <span style={{ color: "#f1f5f9", fontSize: 38, fontWeight: 700, fontFamily: "DM Sans, sans-serif" }}>
-          DomainBazaar
+        <span style={{ color: "#f1f5f9", fontSize: 38, fontWeight: 700, fontFamily: DM_SANS }}>
+          PartnerApp
         </span>
       </div>
 
@@ -64,10 +65,10 @@ export const TitleCard: React.FC<Props> = ({ mode }) => {
           textAlign: "center",
         }}
       >
-        <div style={{ color: "#f1f5f9", fontSize: 48, fontWeight: 800, fontFamily: "DM Sans, sans-serif", marginBottom: 10 }}>
+        <div style={{ color: "#f1f5f9", fontSize: 48, fontWeight: 800, fontFamily: DM_SANS, marginBottom: 10 }}>
           Partner Syndication Platform
         </div>
-        <div style={{ color: "#94a3b8", fontSize: 26, fontFamily: "DM Sans, sans-serif" }}>
+        <div style={{ color: "#94a3b8", fontSize: 26, fontFamily: DM_SANS }}>
           {isMor ? "Merchant-of-Record Flow" : "Pay with name.ai Flow"}
         </div>
       </div>
@@ -95,13 +96,13 @@ export const TitleCard: React.FC<Props> = ({ mode }) => {
           opacity: interpolate(badgeEnter, [0, 1], [0, 0.7]),
           color: "#64748b",
           fontSize: 18,
-          fontFamily: "DM Sans, sans-serif",
+          fontFamily: DM_SANS,
           marginTop: 8,
           textAlign: "center",
         }}
       >
         {isMor
-          ? "DomainBazaar collects payment · name.ai fulfils & settles"
+          ? "PartnerApp collects payment · name.ai fulfils & settles"
           : "name.ai is Merchant of Record · partner earns commission"}
       </div>
     </AbsoluteFill>
