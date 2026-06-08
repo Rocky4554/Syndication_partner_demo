@@ -1,0 +1,27 @@
+{
+  "name": "partner-demo-video",
+  "version": "1.0.0",
+  "description": "name.ai Partner Syndication Demo Video",
+  "scripts": {
+    "start": "npx remotion studio",
+    "build": "npx remotion render PartnerDemoVideo out/partner-syndication-demo.mp4 --codec h264",
+    "build:mor": "npx remotion render MorPart out/part1-mor.mp4 --codec h264",
+    "build:non-mor": "npx remotion render NonMorPart out/part2-non-mor.mp4 --codec h264"
+  },
+  "dependencies": {
+    "@remotion/cli": "4.0.291",
+    "@remotion/transitions": "4.0.291",
+    "react": "18.3.1",
+    "react-dom": "18.3.1",
+    "remotion": "4.0.291"
+  },
+  "devDependencies": {
+    "@types/node": "^25.9.2",
+    "@types/react": "^18.3.1",
+    "@types/react-dom": "^18.3.1",
+    "typescript": "^5.4.5"
+  },
+  "remotion": {
+    "entryPoint": "src/index.ts"
+  }
+}
